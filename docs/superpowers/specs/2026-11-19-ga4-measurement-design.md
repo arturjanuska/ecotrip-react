@@ -15,7 +15,7 @@ configures GTM and does the final check.
   (`policy.js`, `consent.js`, `meta.js`). GTM loads only after analytics
   consent; Consent Mode default is `denied`; `ad_personalization` is always
   denied; `ads_data_redaction` true; `url_passthrough` false; page location
-  keeps only validated `utm_*` (and `gclid`/`gbraid`/`wbraid` with marketing
+  keeps only validated `utm_*` and `ref` (and `gclid`/`gbraid`/`wbraid` with marketing
   consent).
 - The choice is stored in `localStorage['ecotrip_consent_v1']` as
   `{version: 2, savedAt, analytics, marketing, meta}`, valid 180 days. The

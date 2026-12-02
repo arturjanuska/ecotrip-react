@@ -53,6 +53,7 @@ const UTM_KEYS = [
   'utm_campaign',
   'utm_id',
   'utm_content',
+  'ref',
 ];
 const CLICK_KEYS = ['gclid', 'gbraid', 'wbraid'];
 const UTM_VALUE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$/;

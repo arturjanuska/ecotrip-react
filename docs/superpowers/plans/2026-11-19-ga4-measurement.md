@@ -43,7 +43,7 @@
   - `type ConsentChoice = { version: 2; savedAt: number; analytics: boolean; marketing: boolean; meta: boolean }`
   - `parseChoice(value: unknown, now: number): ConsentChoice | null` — same rules as main site `policy.choice`.
   - `consentState(choice: ConsentChoice | null): Record<'analytics_storage'|'ad_storage'|'ad_user_data'|'ad_personalization', 'granted'|'denied'>`
-  - `cleanPageLocation(href: string, marketing: boolean): string` — origin + pathname; keeps `utm_source|utm_medium|utm_campaign|utm_id|utm_content` matching `/^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$/` and not containing `\d{9}`; with marketing also `gclid|gbraid|wbraid` matching `/^[A-Za-z0-9_-]{10,256}$/`.
+  - `cleanPageLocation(href: string, marketing: boolean): string` — origin + pathname; keeps `utm_source|utm_medium|utm_campaign|utm_id|utm_content|ref` matching `/^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$/` and not containing `\d{9}`; with marketing also `gclid|gbraid|wbraid` matching `/^[A-Za-z0-9_-]{10,256}$/`.
   - `type OrderSummary = { service: string; direction: string; currency: 'EUR' | 'GBP'; value?: number }`
   - `buildOrderSummary(input: { service: string; direction: string | null; currency: string; price?: string | null }): OrderSummary | null` — `null` when service is empty; direction = `'UK-LT'` for `shipmentWithAddressService`, else input direction or `'unknown'`; `£`→`GBP`, anything else→`EUR`; `value` only when price parses to a finite number ≥ 0, rounded to 2 decimals.
   - `beginCheckoutPayload(s: OrderSummary)`, `orderCreatedPayload(s: OrderSummary, orderId: string)`, `purchasePayload(s: OrderSummary, orderId: string)` — return plain objects (shapes in the tests).
