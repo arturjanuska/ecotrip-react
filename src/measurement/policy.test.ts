@@ -66,6 +66,14 @@ describe('measurement policy', () => {
       )
     ).toBe('https://uzsakymas.ecotrip.lt/');
   });
+  it('cleanPageLocation keeps a valid ref label with or without marketing', () => {
+    const href = 'https://uzsakymas.ecotrip.lt/?ref=ai_bot';
+    expect(cleanPageLocation(href, false)).toBe(href);
+    expect(cleanPageLocation(href, true)).toBe(href);
+    expect(
+      cleanPageLocation('https://uzsakymas.ecotrip.lt/?ref=x@y.lt', false)
+    ).toBe('https://uzsakymas.ecotrip.lt/');
+  });
   it('buildOrderSummary maps currency, direction and price', () => {
     expect(
       buildOrderSummary({
